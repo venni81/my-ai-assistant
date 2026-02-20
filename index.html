@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0a0a1a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>My AI Companion</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon.png">
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <h2>💬 Chats</h2>
+            <button class="new-chat-btn" onclick="startNewChat()">+ New Chat</button>
+            <div class="chat-list" id="chatList"></div>
+            <div class="user-section">
+                <button class="settings-btn" onclick="openSettings()">⚙️ Settings</button>
+            </div>
+        </div>
+
+        <!-- Main Chat Area -->
+        <div class="main">
+            <div class="header">
+                <div class="ai-info">
+                    <div class="ai-avatar" id="aiAvatar">🤖</div>
+                    <div>
+                        <h1 id="aiName">My AI</h1>
+                        <p id="aiStatus">Online</p>
+                    </div>
+                </div>
+                <div class="emotion-badge" id="emotionBadge">😐 Neutral</div>
+            </div>
+
+            <div class="chat-container" id="chatContainer">
+                <div class="welcome-message">
+                    <h2>Hello! I'm your AI companion</h2>
+                    <p>Say "Hey Assistant" or click the microphone to talk</p>
+                </div>
+            </div>
+
+            <div class="input-area">
+                <div class="file-preview" id="filePreview"></div>
+                <div class="input-row">
+                    <label class="file-btn" title="Upload file">📎
+                        <input type="file" id="fileInput" hidden multiple onchange="handleFileUpload(event)">
+                    </label>
+                    <input type="text" id="userInput" placeholder="Type your message..." onkeypress="handleKeyPress(event)">
+                    <button class="voice-btn" id="voiceBtn" onclick="toggleVoice()">🎤</button>
+                    <button class="send-btn" onclick="sendMessage()">➤</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <h2>Settings</h2>
+            <div class="setting-item">
+                <label>AI Name:</label>
+                <input type="text" id="settingName" value="My AI">
+            </div>
+            <div class="setting-item">
+                <label>Voice:</label>
+                <select id="voiceSelect"></select>
+            </div>
+            <div class="setting-item">
+                <label>Background:</label>
+                <div class="bg-options">
+                    <div class="bg-option" style="background: linear-gradient(135deg, #1a1a2e, #16213e)" onclick="setBackground('dark')"></div>
+                    <div class="bg-option" style="background: linear-gradient(135deg, #1e3c72, #2a5298)" onclick="setBackground('blue')"></div>
+                    <div class="bg-option" style="background: linear-gradient(135deg, #2d1b4e, #1a1a2e)" onclick="setBackground('purple')"></div>
+                    <div class="bg-option" style="background: linear-gradient(135deg, #0f2027, #203a43, #2c5364)" onclick="setBackground('ocean')"></div>
+                </div>
+            </div>
+            <button onclick="saveSettings()">Save</button>
+            <button onclick="closeSettings()">Close</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
